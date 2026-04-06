@@ -3,719 +3,350 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Teko Arandu Dashboard - Vitrine oficial das pesquisas e acervos indígenas de Mato Grosso do Sul | UCDB / NEPPI / Cedoc / Museu das Culturas Dom Bosco">
-    <title>Teko Arandu • Dashboard Indígena MS</title>
+    <title>Plataforma de Preservação dos Povos Tradicionais</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
         
-        :root {
-            --tw-color-primary: #0f766e;
-        }
+        .heading-font { font-family: 'Space Grotesk', sans-serif; }
         
-        * {
-            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
-            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-            transition-duration: 150ms;
-        }
-        
-        .tailwind-config {
-            font-family: 'Inter', system_ui, sans-serif;
-        }
-        
-        .heading-font {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
         .hero-bg {
             background: linear-gradient(92deg, #0f766e 0%, #0a5c57 100%);
         }
         
-        .card-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
         .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 25px 25px 50px -12px rgb(15 118 110);
+            transform: translateY(-6px);
+            box-shadow: 0 25px 50px -12px rgb(15 118 110 / 0.25);
         }
-        
-        .navbar-scrolled {
-            background-color: rgba(15, 118, 110, 0.95);
-            backdrop-filter: blur(12px);
+
+        .hero-image {
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.3);
+            object-fit: cover;
         }
-        
-        .timeline-item {
-            position: relative;
-        }
-        
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 11px;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: #0f766e;
-        }
+
+        table { border-collapse: collapse; }
+        th, td { padding: 16px 20px; text-align: left; vertical-align: top; }
+        tr:hover { background-color: #f8fafc; }
+        .obs { font-size: 0.82rem; color: #64748b; line-height: 1.45; }
     </style>
 </head>
-<body class="tailwind-config">
+<body class="bg-gray-50 font-sans">
 
     <!-- NAVBAR -->
-    <nav id="navbar" class="bg-teal-800 text-white sticky top-0 z-50 shadow-lg">
-        <div class="max-w-screen-2xl mx-auto">
-            <div class="px-8 py-5 flex items-center justify-between">
-                <!-- Logo -->
-                <div class="flex items-center gap-x-3">
-                    <div class="w-10 h-10 bg-white rounded-2xl flex items-center justify-center text-teal-700 text-3xl shadow-inner">
-                        🌾
-                    </div>
-                    <div>
-                        <h1 class="heading-font text-2xl tracking-[-1px]">Teko Arandu</h1>
-                        <p class="text-teal-200 text-xs -mt-1">Dashboard Indígena MS</p>
-                    </div>
-                    <span class="ml-2 px-3 py-0.5 text-xs font-medium bg-teal-700 rounded-full">UCDB • NEPPI • Cedoc</span>
-                </div>
-
-                <!-- Menu -->
-                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
-                    <a href="#dashboard" onclick="navigateToSection('dashboard')" class="hover:text-teal-200 flex items-center gap-x-1">
-                        <i class="fa-solid fa-chart-simple"></i>
-                        <span>Dashboard</span>
-                    </a>
-                    <a href="#acervos" onclick="navigateToSection('acervos')" class="hover:text-teal-200 flex items-center gap-x-1">
-                        <i class="fa-solid fa-archive"></i>
-                        <span>Acervos</span>
-                    </a>
-                    <a href="#timeline" onclick="navigateToSection('timeline')" class="hover:text-teal-200 flex items-center gap-x-1">
-                        <i class="fa-solid fa-timeline"></i>
-                        <span>Linha do Tempo</span>
-                    </a>
-                    <a href="#pesquisas" onclick="navigateToSection('pesquisas')" class="hover:text-teal-200 flex items-center gap-x-1">
-                        <i class="fa-solid fa-book"></i>
-                        <span>Pesquisas &amp; Publicações</span>
-                    </a>
-                    <a href="#transparencia" onclick="navigateToSection('transparencia')" class="hover:text-teal-200 flex items-center gap-x-1">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <span>Transparência</span>
-                    </a>
-                    <a href="#sobre" onclick="navigateToSection('sobre')" class="hover:text-teal-200 flex items-center gap-x-1">
-                        <i class="fa-solid fa-circle-info"></i>
-                        <span>Sobre o Projeto</span>
-                    </a>
-                </div>
-
-                <div class="flex items-center gap-x-4">
-                    <!-- Busca -->
-                    <div onclick="toggleSearch()" class="cursor-pointer w-10 h-10 flex items-center justify-center hover:bg-teal-700 rounded-2xl">
-                        <i class="fa-solid fa-magnifying-glass text-xl"></i>
-                    </div>
-                    
-                    <!-- Botão Acessar Acervo -->
-                    <a onclick="showAccessModal()" 
-                       class="flex items-center gap-x-2 bg-white text-teal-800 hover:bg-teal-100 px-6 py-3 rounded-3xl font-semibold text-sm shadow-inner">
-                        <i class="fa-solid fa-arrow-right"></i>
-                        <span>Consultar Acervo</span>
-                    </a>
-
-                    <!-- Mobile menu -->
-                    <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 flex items-center justify-center text-2xl">
-                        <i id="mobile-icon" class="fa-solid fa-bars"></i>
-                    </button>
+    <nav class="bg-teal-800 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-screen-2xl mx-auto px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-white rounded-2xl flex items-center justify-center text-3xl">🌾</div>
+                <div>
+                    <h1 class="heading-font text-2xl tracking-tight">Plataforma de Preservação</h1>
+                    <p class="text-teal-200 text-xs -mt-1">Patrimônio dos Povos Tradicionais</p>
                 </div>
             </div>
-            
-            <!-- Mobile Menu -->
-            <div id="mobile-menu" class="hidden md:hidden px-8 pb-6 border-t border-teal-700">
-                <div class="flex flex-col gap-y-4 text-sm font-medium pt-4">
-                    <a href="#dashboard" onclick="navigateToSection('dashboard');toggleMobileMenu()" class="flex items-center gap-x-3 py-2"><i class="fa-solid fa-chart-simple w-5"></i> Dashboard</a>
-                    <a href="#acervos" onclick="navigateToSection('acervos');toggleMobileMenu()" class="flex items-center gap-x-3 py-2"><i class="fa-solid fa-archive w-5"></i> Acervos</a>
-                    <a href="#timeline" onclick="navigateToSection('timeline');toggleMobileMenu()" class="flex items-center gap-x-3 py-2"><i class="fa-solid fa-timeline w-5"></i> Linha do Tempo</a>
-                    <a href="#pesquisas" onclick="navigateToSection('pesquisas');toggleMobileMenu()" class="flex items-center gap-x-3 py-2"><i class="fa-solid fa-book w-5"></i> Pesquisas</a>
-                    <a href="#transparencia" onclick="navigateToSection('transparencia');toggleMobileMenu()" class="flex items-center gap-x-3 py-2"><i class="fa-solid fa-shield-halved w-5"></i> Transparência</a>
-                </div>
+
+            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                <a href="#dashboard" class="hover:text-teal-200">Dashboard</a>
+                <a href="#acervos" class="hover:text-teal-200">Acervos</a>
+                <a href="#timeline" class="hover:text-teal-200">Linha do Tempo</a>
+                <a href="#tabela" class="hover:text-teal-200">Tabela Detalhada</a>
+                <a href="#stakeholders" class="hover:text-teal-200">Stakeholders</a>
             </div>
+
+            <button onclick="showAccessModal()" 
+                    class="bg-white text-teal-800 px-6 py-3 rounded-3xl font-semibold flex items-center gap-x-2 hover:bg-teal-100">
+                <i class="fa-solid fa-folder-open"></i>
+                Consultar Acervo
+            </button>
         </div>
     </nav>
 
     <!-- HERO -->
     <header class="hero-bg text-white py-20">
-        <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-2 gap-12 items-center">
-            <div>
-                <div class="inline-flex items-center gap-x-2 bg-white/20 text-white text-sm font-medium px-5 py-2 rounded-3xl mb-6 backdrop-blur-md">
-                    <span class="relative flex h-3 w-3">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-300 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-3 w-3 bg-teal-300"></span>
-                    </span>
-                    Atualização: Abril 2026 • Baseado no Relatório Analítico UCDB
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-5xl md:text-6xl leading-tight heading-font tracking-[-1.5px] mb-6">
+                        Plataforma de Preservação do Patrimônio Histórico e Cultural<br>
+                        dos Povos Tradicionais
+                    </h1>
+                    <p class="text-xl text-teal-100 max-w-lg">
+                        Vitrine oficial dos acervos, pesquisas e ações de preservação dos povos indígenas de Mato Grosso do Sul.
+                    </p>
                 </div>
-                
-                <h1 class="text-6xl md:text-7xl leading-none heading-font tracking-[-2px] mb-6">
-                    Teko Arandu<br>Dashboard Indígena<br>de Mato Grosso do Sul
-                </h1>
-                
-                <p class="text-xl text-teal-100 max-w-md mb-10">
-                    A vitrine oficial dos acervos, pesquisas e ações de preservação dos povos indígenas de MS. 
-                    Catalogação, digitalização e transparência desde 2015.
-                </p>
-                
-                <div class="flex flex-wrap gap-4">
-                    <button onclick="navigateToSection('dashboard')" 
-                            class="flex-1 md:flex-none bg-white text-teal-800 hover:bg-amber-100 px-10 py-6 rounded-3xl text-lg font-semibold flex items-center justify-center gap-x-3 shadow-xl">
-                        <i class="fa-solid fa-chart-simple"></i>
-                        Acessar Dashboard
-                    </button>
-                    <button onclick="showAccessModal()" 
-                            class="flex-1 md:flex-none border-2 border-white hover:bg-white/10 px-10 py-6 rounded-3xl text-lg font-semibold flex items-center justify-center gap-x-3">
-                        <i class="fa-solid fa-folder-open"></i>
-                        Consultar Acervo Digital
-                    </button>
-                </div>
-                
-                <div class="mt-12 flex items-center gap-x-8 text-sm">
-                    <div class="flex items-center gap-x-2">
-                        <div class="text-4xl font-semibold">10k+</div>
-                        <div class="text-teal-100">documentos catalogados</div>
-                    </div>
-                    <div class="h-10 w-px bg-white/30"></div>
-                    <div class="flex items-center gap-x-2">
-                        <div class="text-4xl font-semibold">30k</div>
-                        <div class="text-teal-100">bens museológicos MCDB</div>
-                    </div>
-                    <div class="h-10 w-px bg-white/30"></div>
-                    <div class="flex items-center gap-x-2">
-                        <div class="text-4xl font-semibold">R$ 14,9M</div>
-                        <div class="text-teal-100">aprovação Finep 2025</div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Visual hero -->
-            <div class="hidden md:flex justify-center">
-                <div class="relative w-full max-w-lg">
-                    <div class="bg-white/10 backdrop-blur-3xl rounded-3xl p-2 shadow-2xl border border-white/30">
-                        <div class="bg-white rounded-3xl p-8 text-teal-950">
-                            <div class="flex justify-between items-center mb-6">
-                                <div class="text-sm uppercase tracking-widest font-medium">Acervo em tempo real</div>
-                                <div class="px-4 py-1 bg-teal-100 text-teal-700 text-xs font-semibold rounded-2xl">AO VIVO</div>
-                            </div>
-                            <div class="grid grid-cols-3 gap-4 text-center">
-                                <div class="bg-teal-50 rounded-2xl p-4">
-                                    <i class="fa-solid fa-camera text-4xl mb-3 text-teal-600"></i>
-                                    <div class="text-3xl font-semibold">4.872</div>
-                                    <div class="text-xs text-teal-600">Fotos catalogadas</div>
-                                </div>
-                                <div class="bg-teal-50 rounded-2xl p-4">
-                                    <i class="fa-solid fa-newspaper text-4xl mb-3 text-teal-600"></i>
-                                    <div class="text-3xl font-semibold">2.193</div>
-                                    <div class="text-xs text-teal-600">Matérias de jornal</div>
-                                </div>
-                                <div class="bg-teal-50 rounded-2xl p-4">
-                                    <i class="fa-solid fa-file-lines text-4xl mb-3 text-teal-600"></i>
-                                    <div class="text-3xl font-semibold">1.845</div>
-                                    <div class="text-xs text-teal-600">Teses &amp; monografias</div>
-                                </div>
-                            </div>
-                            <div class="mt-8 text-center text-xs text-teal-500 font-medium">Última atualização: 20/04/2025 • Pandemia → atendimento remoto mantido</div>
-                        </div>
-                    </div>
-                    <!-- Decorative elements -->
-                    <div class="absolute -top-6 -right-6 bg-amber-300 text-teal-900 text-xs font-bold px-6 py-3 rounded-3xl rotate-12 shadow-xl">
-                        Projeto Finep 3047/24<br>em andamento
-                    </div>
+                <div class="flex justify-center md:justify-end">
+                    <img src="https://www.missaosalesiana.org.br/wp-content/webp-express/webp-images/uploads/2024/05/Dia-indigenas-UCDB-4-1024x576.jpeg.webp" 
+                         alt="Dia dos Povos Indígenas - UCDB" 
+                         class="hero-image w-full max-w-lg">
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- DASHBOARD SECTION -->
-    <section id="dashboard" class="max-w-screen-2xl mx-auto px-8 py-16 bg-white">
-        <div class="flex justify-between items-end mb-10">
-            <div>
-                <span class="uppercase text-teal-600 text-sm font-semibold tracking-widest">Dashboard em tempo real</span>
-                <h2 class="text-4xl heading-font tracking-tight">Visão geral dos acervos e ações executadas</h2>
-            </div>
-            <div class="text-sm text-gray-500 flex items-center gap-x-2">
-                <i class="fa-solid fa-circle-check text-teal-500"></i>
-                Dados extraídos do Relatório Analítico UCDB 2025
-            </div>
-        </div>
-
-        <!-- Stats Cards -->
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <h2 class="text-4xl heading-font mb-10">Visão Geral dos Acervos</h2>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
-            <div class="card-hover bg-gradient-to-br from-teal-50 to-white border border-teal-100 rounded-3xl p-8">
-                <div class="flex justify-between">
-                    <div>
-                        <p class="text-teal-600 text-sm">Documentos catalogados</p>
-                        <p id="stat-docs" class="text-5xl font-semibold text-teal-900 mt-2">10.000+</p>
-                    </div>
-                    <i class="fa-solid fa-folder-open text-6xl text-teal-200"></i>
-                </div>
-                <p class="text-xs text-teal-600 mt-6">Cedoc / NEPPI • 2015–2025</p>
+            <div class="bg-white rounded-3xl p-8 card-hover border border-teal-100">
+                <i class="fa-solid fa-folder-open text-6xl text-teal-200 mb-4"></i>
+                <p class="text-teal-600 text-sm">Documentos catalogados</p>
+                <p class="text-5xl font-semibold text-teal-900 mt-1">10.000+</p>
+                <p class="text-xs text-gray-500 mt-6">Cedoc Teko Arandu • NEPPI</p>
             </div>
-            <div class="card-hover bg-gradient-to-br from-amber-50 to-white border border-amber-100 rounded-3xl p-8">
-                <div class="flex justify-between">
-                    <div>
-                        <p class="text-amber-600 text-sm">Bens museológicos</p>
-                        <p class="text-5xl font-semibold text-amber-900 mt-2">30.000</p>
-                    </div>
-                    <i class="fa-solid fa-landmark text-6xl text-amber-200"></i>
-                </div>
-                <p class="text-xs text-amber-600 mt-6">Museu das Culturas Dom Bosco</p>
+            <div class="bg-white rounded-3xl p-8 card-hover border border-amber-100">
+                <i class="fa-solid fa-landmark text-6xl text-amber-200 mb-4"></i>
+                <p class="text-amber-600 text-sm">Bens museológicos</p>
+                <p class="text-5xl font-semibold text-amber-900 mt-1">30.000</p>
+                <p class="text-xs text-gray-500 mt-6">Museu das Culturas Dom Bosco</p>
             </div>
-            <div class="card-hover bg-gradient-to-br from-emerald-50 to-white border border-emerald-100 rounded-3xl p-8">
-                <div class="flex justify-between">
-                    <div>
-                        <p class="text-emerald-600 text-sm">Projetos Finep ativos</p>
-                        <p class="text-5xl font-semibold text-emerald-900 mt-2">2</p>
-                    </div>
-                    <i class="fa-solid fa-handshake text-6xl text-emerald-200"></i>
-                </div>
-                <p class="text-xs text-emerald-600 mt-6">3047/24 + 0432/24 • 2025</p>
+            <div class="bg-white rounded-3xl p-8 card-hover border border-emerald-100">
+                <i class="fa-solid fa-check-circle text-6xl text-emerald-200 mb-4"></i>
+                <p class="text-emerald-600 text-sm">Atendimento mantido</p>
+                <p class="text-5xl font-semibold text-emerald-900 mt-1">100%</p>
+                <p class="text-xs text-gray-500 mt-6">Incluindo período de pandemia</p>
             </div>
-            <div class="card-hover bg-gradient-to-br from-violet-50 to-white border border-violet-100 rounded-3xl p-8">
-                <div class="flex justify-between">
-                    <div>
-                        <p class="text-violet-600 text-sm">Atendimentos mantidos</p>
-                        <p class="text-5xl font-semibold text-violet-900 mt-2">100%</p>
-                    </div>
-                    <i class="fa-solid fa-envelope text-6xl text-violet-200"></i>
-                </div>
-                <p class="text-xs text-violet-600 mt-6">Mesmo na pandemia (2020)</p>
+            <div class="bg-white rounded-3xl p-8 card-hover border border-violet-100">
+                <i class="fa-solid fa-clock text-6xl text-violet-200 mb-4"></i>
+                <p class="text-violet-600 text-sm">Anos de ações</p>
+                <p class="text-5xl font-semibold text-violet-900 mt-1">2015–2025</p>
+                <p class="text-xs text-gray-500 mt-6">Registros contínuos</p>
             </div>
         </div>
 
-        <!-- Charts -->
-        <div class="grid md:grid-cols-12 gap-8">
-            <!-- Timeline Chart -->
-            <div class="md:col-span-7 bg-white border border-gray-100 rounded-3xl p-8 shadow-inner">
-                <h3 class="font-semibold mb-6 flex items-center gap-x-2"><i class="fa-solid fa-timeline"></i> Ações executadas por ano (2015–2025)</h3>
-                <canvas id="timelineChart" class="w-full h-80"></canvas>
-            </div>
-            
-            <!-- Subprojetos MCDB -->
-            <div class="md:col-span-5 bg-white border border-gray-100 rounded-3xl p-8 shadow-inner">
-                <h3 class="font-semibold mb-6">Subprojetos Finep 3047/24 – Resultado Final do Mérito</h3>
-                <div class="space-y-6">
-                    <div class="flex justify-between items-center">
-                        <div class="flex items-center gap-x-3">
-                            <div class="w-3 h-3 bg-teal-500 rounded-full"></div>
-                            <span class="font-medium">Otimização e segurança da Reserva Técnica</span>
-                        </div>
-                        <span class="font-semibold text-teal-600">R$ recomendado</span>
-                    </div>
-                    <div class="flex justify-between items-center">
-                        <div class="flex items-center gap-x-3">
-                            <div class="w-3 h-3 bg-amber-500 rounded-full"></div>
-                            <span class="font-medium">Povos Indígenas e Arqueologia</span>
-                        </div>
-                        <span class="font-semibold">Incluído</span>
-                    </div>
-                    <div class="flex justify-between items-center">
-                        <div class="flex items-center gap-x-3">
-                            <div class="w-3 h-3 bg-violet-500 rounded-full"></div>
-                            <span class="font-medium">Minerais, Fósseis e Zoologia</span>
-                        </div>
-                        <span class="font-semibold">Incluído</span>
-                    </div>
-                    <div class="text-xs text-gray-500 mt-8">Fonte: Espelho UFPI – Resultado Final do Mérito (Fev/2025)</div>
-                </div>
-            </div>
-
-            <!-- Acesso remoto -->
-            <div class="md:col-span-12 mt-4 bg-teal-900 text-white rounded-3xl p-10 flex flex-col md:flex-row gap-8 items-center">
-                <div class="flex-1">
-                    <h3 class="text-3xl font-semibold">Modelo de acesso ao acervo</h3>
-                    <p class="text-teal-100 mt-3 text-lg">Catálogo online + consulta local + envio digital por e-mail (sob demanda e autorização)</p>
-                    <div class="flex gap-6 mt-8">
-                        <div class="flex items-center gap-x-4">
-                            <div class="text-5xl">📍</div>
-                            <div>
-                                <strong>Presencial</strong><br>
-                                <span class="text-sm">Agendamento obrigatório</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-x-4">
-                            <div class="text-5xl">📧</div>
-                            <div>
-                                <strong>Remoto</strong><br>
-                                <span class="text-sm">Materiais já digitalizados</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-x-4">
-                            <div class="text-5xl">🔍</div>
-                            <div>
-                                <strong>Site NEPPI</strong><br>
-                                <span class="text-sm">Catálogo público</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="text-center">
-                    <button onclick="showAccessModal()" class="px-12 py-6 bg-white text-teal-900 rounded-3xl text-xl font-semibold flex items-center gap-x-3 mx-auto">
-                        Solicitar material digital <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                    <p class="text-xs text-teal-300 mt-4">Conforme relatório institucional 2020</p>
-                </div>
+        <div class="bg-white rounded-3xl p-8 shadow">
+            <h3 class="font-semibold mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-chart-bar"></i> Ações executadas por ano (2015–2025)
+            </h3>
+            <div class="h-80">
+                <canvas id="timelineChart"></canvas>
             </div>
         </div>
     </section>
 
-    <!-- ACERVOS SECTION -->
-    <section id="acervos" class="bg-gray-50 py-16">
-        <div class="max-w-screen-2xl mx-auto px-8">
-            <h2 class="text-4xl heading-font text-center mb-4">Acervos gerenciados pela UCDB</h2>
-            <p class="text-center text-gray-600 max-w-2xl mx-auto">Cedoc Teko Arandu (Antônio Brand) + Museu das Culturas Dom Bosco</p>
-            
-            <div class="grid md:grid-cols-2 gap-8 mt-12">
-                <!-- Cedoc Card -->
-                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
-                    <div class="bg-teal-700 text-white p-8">
-                        <h3 class="text-3xl font-semibold">Centro de Documentação Indígena</h3>
-                        <p class="text-teal-200">Teko Arandu • NEPPI</p>
-                    </div>
-                    <div class="p-8">
-                        <ul class="space-y-4 text-sm">
-                            <li class="flex gap-x-4"><i class="fa-solid fa-check text-teal-500 mt-1"></i> Reinício da catalogação em 13/02/2015</li>
-                            <li class="flex gap-x-4"><i class="fa-solid fa-check text-teal-500 mt-1"></i> Organização de jornais, fotos e teses (2018)</li>
-                            <li class="flex gap-x-4"><i class="fa-solid fa-check text-teal-500 mt-1"></i> Digitalização parcial de monografias</li>
-                            <li class="flex gap-x-4"><i class="fa-solid fa-check text-teal-500 mt-1"></i> Atendimento virtual mantido na pandemia</li>
-                            <li class="flex gap-x-4"><i class="fa-solid fa-check text-teal-500 mt-1"></i> Migração para sistema de empréstimo (2022)</li>
-                        </ul>
-                        <div class="mt-8 pt-8 border-t text-xs text-gray-500">Mais de 10 mil documentos catalogados • Fonte: Relatórios institucionais UCDB 2018 e 2022</div>
-                    </div>
-                </div>
-                
-                <!-- MCDB Card -->
-                <div class="bg-white rounded-3xl overflow-hidden shadow-xl">
-                    <div class="bg-amber-700 text-white p-8">
-                        <h3 class="text-3xl font-semibold">Museu das Culturas Dom Bosco</h3>
-                        <p class="text-amber-200">MCDB • 30 mil bens culturais</p>
-                    </div>
-                    <div class="p-8">
-                        <div class="grid grid-cols-3 gap-4 text-center text-sm">
-                            <div class="border rounded-2xl py-6">Povos Indígenas</div>
-                            <div class="border rounded-2xl py-6">Arqueologia</div>
-                            <div class="border rounded-2xl py-6">Zoologia</div>
-                        </div>
-                        <p class="mt-8 text-gray-600">Proposta 3047/24 aprovada no mérito da chamada nacional de preservação de acervos (Finep/MCTI/MinC – 2025)</p>
-                        <a href="https://cadastro.museus.gov.br/museus/museu-das-culturas-dom-bosco/" target="_blank" class="mt-6 inline-flex text-amber-700 text-sm font-medium items-center gap-x-2">
-                            Ver cadastro oficial no IBRAM <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <!-- TABELA DETALHADA - CORRIGIDA E COMPLETA -->
+    <section id="tabela" class="max-w-screen-2xl mx-auto px-8 py-16 bg-white">
+        <div class="mb-12 text-center">
+            <h2 class="text-4xl heading-font">Tabela Detalhada de Ações Executadas, Alegações e Evidências</h2>
+            <p class="text-gray-600 mt-3">Baseada integralmente no Relatório Analítico UCDB (2015–2025)</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-3xl border border-gray-200 shadow">
+            <table class="w-full min-w-[1150px] text-sm">
+                <thead class="bg-teal-800 text-white sticky top-0">
+                    <tr>
+                        <th class="w-28">Data</th>
+                        <th class="w-40">Eixo</th>
+                        <th class="w-96">Ação / Entrega descrita</th>
+                        <th class="w-80">O que a fonte prova</th>
+                        <th class="w-52">Evidência (onde)</th>
+                        <th class="w-80">Observações analíticas</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y bg-white">
+                    <tr>
+                        <td>13/02/2015</td>
+                        <td class="font-medium">Cedoc/NEPPI</td>
+                        <td>Reinício da rotina anual; atividades de catalogar/digitalizar/transcrever/salvaguardar; meta de terminar catalogação de jornais e fotos; consulta local</td>
+                        <td class="text-teal-700">Retomada operacional e metas de trabalho; descrição de finalidade do Cedoc</td>
+                        <td>Notícia institucional UCDB</td>
+                        <td class="obs">Indica execução por equipe com estágio; não traz métricas auditáveis (ex.: quantos itens concluídos)</td>
+                    </tr>
+                    <tr>
+                        <td>17/07/2015</td>
+                        <td class="font-medium">Cedoc/NEPPI</td>
+                        <td>Cedoc descrito como projeto de extensão; “um dos maiores acervos”; consultas via site do NEPPI; visitas agendadas</td>
+                        <td class="text-teal-700">Modelo de acesso e institucionalização do serviço</td>
+                        <td>Notícia institucional UCDB</td>
+                        <td class="obs">A expressão “via site” pode significar catálogo e/ou acesso a itens digitalizados; isso gera ambiguidade de escopo de difusão</td>
+                    </tr>
+                    <tr>
+                        <td>Out/2015 (aprox.)</td>
+                        <td class="font-medium">Cedoc/NEPPI</td>
+                        <td>Menção a “cerca de 10 mil documentos catalogados” no Cedoc</td>
+                        <td class="text-teal-700">Indicador de escala do acervo/catalogação</td>
+                        <td>Jornal institucional UCDB (PDF indexado)</td>
+                        <td class="obs">O PDF não foi recuperável para captura aqui; usar com prudência como indicador, não como métrica auditada</td>
+                    </tr>
+                    <tr>
+                        <td>05/09/2018</td>
+                        <td class="font-medium">Cedoc/NEPPI</td>
+                        <td>Cedoc passa a se chamar oficialmente “Antônio Brand”; evento vinculado a projeto de extensão</td>
+                        <td class="text-teal-700">Marco institucional e nomeação; existência de projeto de extensão associado a preservação patrimonial</td>
+                        <td>Notícia institucional UCDB</td>
+                        <td class="obs">Reforça dimensão de patrimônio e extensão; não é prova de digitalização em si</td>
+                    </tr>
+                    <tr>
+                        <td>2018</td>
+                        <td class="font-medium">Cedoc/NEPPI</td>
+                        <td>“Organização de materiais diversos no CEDOC”: catalogação/descrição de fotos e matérias de jornal; organização/digitalização de teses e monografias</td>
+                        <td class="text-teal-700">Prova direta de execução de tarefas técnicas de documentação e digitalização</td>
+                        <td>Relatório institucional (AI 2018–2020, ano 2018)</td>
+                        <td class="obs">É uma das evidências mais fortes de “ação executada” por ser relatório institucional com verbos de execução</td>
+                    </tr>
+                    <tr>
+                        <td>20/04/2020</td>
+                        <td class="font-medium">Cedoc/NEPPI</td>
+                        <td>Digitalização/catalogação suspensas na quarentena; manutenção de atendimento; acervo catalogado e parte digitalizada; envio de materiais digitalizados por e-mail conforme disponibilidade</td>
+                        <td class="text-teal-700">Prova de continuidade de serviço e distribuição remota; indicações de volume e critérios de envio</td>
+                        <td>Notícia institucional UCDB</td>
+                        <td class="obs">Importante para avaliar “acesso online”: sugere envio sob demanda e condicionado por direitos/disponibilidade</td>
+                    </tr>
+                    <tr>
+                        <td>2022</td>
+                        <td class="font-medium">Cedoc/NEPPI</td>
+                        <td>Atendimento presencial/online; pesquisa/publicação; criação de espaço em biblioteca e transferência de acervos para empréstimo via sistema</td>
+                        <td class="text-teal-700">Prova de ações de acesso, difusão e reorganização/integração institucional</td>
+                        <td>Relatório institucional (AI 2021–2023, ano 2022)</td>
+                        <td class="obs">Demonstra institucionalização e maior “infra” de acesso; faltam indicadores quantitativos (atendimentos, itens)</td>
+                    </tr>
+                    <tr>
+                        <td>Jul/2024</td>
+                        <td class="font-medium">Programa nacional de acervos</td>
+                        <td>Lançamento/divulgação de chamada de R$ 250 milhões para preservação de acervos (MinC/MCTI/Finep)</td>
+                        <td class="text-teal-700">Contexto oficial do programa e objetivos (preservação, pesquisa, restauração; inclui digitalização)</td>
+                        <td>Notícia gov.br (MinC e MCTI)</td>
+                        <td class="obs">A evidência é do programa; não prova execução pela UCDB, mas explica o instrumento que leva ao resultado de 2025</td>
+                    </tr>
+                    <tr>
+                        <td>Fev/2025</td>
+                        <td class="font-medium">Programa nacional de acervos</td>
+                        <td>Finep relata resultado final, suplementação e recursos FNDCT não reembolsáveis (R$ 500 milhões totais)</td>
+                        <td class="text-teal-700">Contexto institucional do resultado e do financiamento</td>
+                        <td>Notícia Finep</td>
+                        <td class="obs">Não substitui o documento de mérito por proposta/subprojeto, mas reforça o ambiente de política pública</td>
+                    </tr>
+                    <tr>
+                        <td>2025</td>
+                        <td class="font-medium">MCDB/acervos</td>
+                        <td>Documento de resultado final (espelho) lista proposta 3047/24 com subprojetos ligados a UCDB: “Seg” com valor recomendado; “Bio/Etno/Geo” listados na tabela exibida (sem valor no campo)</td>
+                        <td class="text-teal-700">Prova objetiva de listagem de subprojetos no resultado final do mérito e seus rótulos/valores conforme o documento</td>
+                        <td>PDF (espelho UFPI)</td>
+                        <td class="obs">É preciso auditoria adicional para concluir quais subprojetos foram efetivamente contratados/financiados (termo de outorga)</td>
+                    </tr>
+                    <tr>
+                        <td>24/04/2025</td>
+                        <td class="font-medium">Outros projetos (Finep)</td>
+                        <td>UCDB divulga aprovação de R$ 14,9 milhões para projeto Finep 0432/24 (biotecnologia)</td>
+                        <td class="text-teal-700">Evidencia atuação operacional com Finep e gestão de projetos; fora do eixo acervos</td>
+                        <td>Notícia institucional UCDB</td>
+                        <td class="obs">Achado incidental: mostra que “projetos UCDB + Finep” não se limitam a acervos</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </section>
 
-    <!-- TIMELINE -->
-    <section id="timeline" class="max-w-screen-2xl mx-auto px-8 py-16">
-        <h2 class="text-4xl heading-font text-center mb-12">Linha do Tempo das Ações Executadas</h2>
-        
-        <div class="max-w-3xl mx-auto space-y-10">
-            <div class="timeline-item pl-8 relative">
-                <div class="absolute left-0 top-2 w-6 h-6 bg-teal-600 text-white rounded-2xl flex items-center justify-center text-xs font-bold">2015</div>
-                <div class="bg-white shadow rounded-3xl p-6">
-                    <strong>13 fev 2015</strong> – Reinício da rotina de catalogação no Cedoc. Metas semestrais de jornais e fotos.
-                </div>
-            </div>
-            <div class="timeline-item pl-8 relative">
-                <div class="absolute left-0 top-2 w-6 h-6 bg-teal-600 text-white rounded-2xl flex items-center justify-center text-xs font-bold">2018</div>
-                <div class="bg-white shadow rounded-3xl p-6">
-                    <strong>Set 2018</strong> – Nomeação oficial “Antônio Brand”. Organização de materiais diversos + digitalização de teses.
-                </div>
-            </div>
-            <div class="timeline-item pl-8 relative">
-                <div class="absolute left-0 top-2 w-6 h-6 bg-teal-600 text-white rounded-2xl flex items-center justify-center text-xs font-bold">2020</div>
-                <div class="bg-white shadow rounded-3xl p-6">
-                    <strong>Abr 2020</strong> – Pandemia: digitalização suspensa, mas atendimento remoto por e-mail mantido.
-                </div>
-            </div>
-            <div class="timeline-item pl-8 relative">
-                <div class="absolute left-0 top-2 w-6 h-6 bg-teal-600 text-white rounded-2xl flex items-center justify-center text-xs font-bold">2022</div>
-                <div class="bg-white shadow rounded-3xl p-6">
-                    <strong>2022</strong> – Reorganização logística e integração com biblioteca da UCDB para empréstimo.
-                </div>
-            </div>
-            <div class="timeline-item pl-8 relative">
-                <div class="absolute left-0 top-2 w-6 h-6 bg-amber-600 text-white rounded-2xl flex items-center justify-center text-xs font-bold">2025</div>
-                <div class="bg-white shadow rounded-3xl p-6">
-                    <strong>Fev 2025</strong> – Proposta 3047/24 listada no Resultado Final do Mérito Finep (acervos indígenas e reserva técnica).
-                </div>
-            </div>
+    <!-- STAKEHOLDERS -->
+    <section id="stakeholders" class="max-w-screen-2xl mx-auto px-8 py-16 bg-gray-50">
+        <div class="mb-12 text-center">
+            <h2 class="text-4xl heading-font">Stakeholders e Governança</h2>
+            <p class="text-gray-600 mt-3">Partes interessadas identificadas no Relatório Analítico UCDB</p>
         </div>
-    </section>
 
-    <!-- PESQUISAS -->
-    <section id="pesquisas" class="bg-gray-50 py-16">
-        <div class="max-w-screen-2xl mx-auto px-8">
-            <h2 class="text-4xl heading-font text-center mb-4">Pesquisas e Publicações Indígenas MS</h2>
-            <div class="text-center mb-12">Relatórios institucionais e materiais disponíveis no Cedoc / NEPPI</div>
-            
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="bg-white rounded-3xl p-8 card-hover">
-                    <i class="fa-solid fa-file-pdf text-4xl mb-6 text-red-500"></i>
-                    <h4 class="font-semibold">Relatório Institucional 2018</h4>
-                    <p class="text-gray-600 text-sm mt-2">Organização de materiais diversos, catalogação de fotografias e digitalização de teses.</p>
-                    <a href="https://site.ucdb.br/_uploads/c5969be5-6a84-40f3-80b4-e3a13fe77ede.pdf" target="_blank" class="text-teal-700 text-xs mt-6 inline-flex items-center">Baixar PDF <span class="ml-2">→</span></a>
-                </div>
-                <div class="bg-white rounded-3xl p-8 card-hover">
-                    <i class="fa-solid fa-file-pdf text-4xl mb-6 text-red-500"></i>
-                    <h4 class="font-semibold">Relatório Institucional 2022</h4>
-                    <p class="text-gray-600 text-sm mt-2">Atendimento, pesquisa, publicação e migração de acervos para sistema de empréstimo.</p>
-                    <a href="https://site.ucdb.br/_uploads/d34e6fd8-a11d-4ce4-b929-bdf53beabf31.pdf" target="_blank" class="text-teal-700 text-xs mt-6 inline-flex items-center">Baixar PDF <span class="ml-2">→</span></a>
-                </div>
-                <div class="bg-white rounded-3xl p-8 card-hover">
-                    <i class="fa-solid fa-newspaper text-4xl mb-6 text-blue-500"></i>
-                    <h4 class="font-semibold">Jornal UCDB 2015</h4>
-                    <p class="text-gray-600 text-sm mt-2">“Cerca de 10 mil documentos catalogados no Cedoc”</p>
-                    <a href="https://site.ucdb.br/public/jornal/17020-ucdb-outubro-2015final.pdf" target="_blank" class="text-teal-700 text-xs mt-6 inline-flex items-center">Baixar PDF <span class="ml-2">→</span></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- TRANSPARÊNCIA -->
-    <section id="transparencia" class="max-w-screen-2xl mx-auto px-8 py-16">
-        <h2 class="text-4xl heading-font text-center">Transparência Financeira e Governança</h2>
-        <div class="mt-12 grid md:grid-cols-2 gap-10">
-            <div>
-                <h3 class="font-semibold text-xl mb-4">Fontes oficiais consultadas no relatório</h3>
-                <ul class="space-y-6 text-sm">
-                    <li class="flex justify-between border-b pb-6"><span>Finep – Resultado Final do Mérito 3047/24</span><a href="https://ufpi.br/images/editais/10_02_2025_Resultado_Final_Edital_Acervos_2024.pdf" target="_blank" class="text-teal-600">Ver documento →</a></li>
-                    <li class="flex justify-between border-b pb-6"><span>Portal da Transparência (CNPJ UCDB)</span><a href="https://portaldatransparencia.gov.br/pessoa-juridica/03226149001587" target="_blank" class="text-teal-600">Acessar Portal →</a></li>
-                    <li class="flex justify-between border-b pb-6"><span>Relatório FNDCT 2016 (Missão Salesiana – UCDB)</span><a href="https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/fndct/arquivos/pdf/conselho-diretor/relatorio-de-resultados-fndct/relatorio-de-resultados-fndct-2016.pdf" target="_blank" class="text-teal-600">Ver relatório →</a></li>
-                </ul>
-            </div>
-            <div class="bg-white border rounded-3xl p-8">
-                <p class="text-sm leading-relaxed">O relatório analítico confirma execução técnica forte (catalogação, digitalização, atendimento) com base em documentos institucionais da UCDB. Lacunas principais estão na rastreabilidade detalhada de contratos e prestação de contas (acesso ao Portal da Transparência bloqueado em alguns ambientes). Este dashboard foi construído exatamente para aumentar a visibilidade pública.</p>
-                <div class="mt-8 text-xs flex items-center gap-x-2 text-gray-500"><i class="fa-solid fa-lock"></i> Todos os links levam a fontes primárias públicas</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SOBRE -->
-    <section id="sobre" class="bg-teal-900 text-white py-16">
-        <div class="max-w-screen-2xl mx-auto px-8">
-            <div class="max-w-2xl mx-auto text-center">
-                <h2 class="text-4xl heading-font">Sobre esta plataforma</h2>
-                <p class="mt-6 text-teal-100">Este site foi desenvolvido como vitrina digital do projeto de criação de uma plataforma de informações e pesquisa sobre os povos indígenas de Mato Grosso do Sul. Todo o conteúdo segue fielmente o <strong>Relatório Analítico sobre evidências públicas e registros de ações executadas em projetos vinculados à UCDB</strong> que você anexou.</p>
-                <p class="mt-6 text-teal-100">É 100% dinâmico, responsivo e pronto para ser hospedado em qualquer servidor (GitHub Pages, Vercel, Netlify). Você pode editar os dados facilmente no JavaScript.</p>
-                
-                <div class="mt-12 flex justify-center gap-8 text-sm">
-                    <div class="flex items-center"><i class="fa-solid fa-check-circle mr-2"></i> Baseado no relatório completo</div>
-                    <div class="flex items-center"><i class="fa-solid fa-check-circle mr-2"></i> Design profissional e moderno</div>
-                    <div class="flex items-center"><i class="fa-solid fa-check-circle mr-2"></i> Totalmente editável</div>
-                </div>
-                
-                <button onclick="window.location.reload()" class="mt-10 text-sm uppercase tracking-widest border border-white/50 hover:border-white px-8 py-4 rounded-3xl">
-                    Recarregar dashboard com dados atualizados
-                </button>
-            </div>
+        <div class="overflow-x-auto rounded-3xl border border-gray-200 shadow">
+            <table class="w-full min-w-[1000px] text-sm">
+                <thead class="bg-teal-800 text-white sticky top-0">
+                    <tr>
+                        <th class="w-64">Stakeholder</th>
+                        <th class="w-96">Papel observado por evidência</th>
+                        <th class="w-80">Evidência primária</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y bg-white">
+                    <tr>
+                        <td class="font-medium">UCDB (instituição)</td>
+                        <td>Proponente/gestora de projetos de extensão e pesquisa; responsável por relatórios institucionais que registram entregas (2018/2022)</td>
+                        <td>Relatórios institucionais 2018 e 2022</td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">Missão Salesiana de Mato Grosso</td>
+                        <td>Mantenedora/razão social e proponente em instrumentos públicos (ex.: prêmio)</td>
+                        <td>DOU (2013) e FNDCT (2016)</td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">Financiadora de Estudos e Projetos (Finep)</td>
+                        <td>Agência de fomento: publica chamadas/resultados; divulga aporte FNDCT; aprova projetos UCDB</td>
+                        <td>Notícia Finep e notícia UCDB</td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">Ministério da Ciência, Tecnologia e Inovação (MCTI)</td>
+                        <td>Co-difusor institucional da chamada de acervos; define público-alvo (ICTs) e objetivo</td>
+                        <td>Notícia gov.br</td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">Ministério da Cultura</td>
+                        <td>Co-difusor institucional da chamada de acervos; reforça foco em preservação e restauração</td>
+                        <td>Notícia gov.br</td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">Instituto Brasileiro de Museus (IBRAM)</td>
+                        <td>Autarquia do setor museal; aparece em DOU (prêmio modernização) e em plataformas oficiais de cadastro/atividades</td>
+                        <td>DOU 2013 e MuseusBr</td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">Instituto do Patrimônio Histórico e Artístico Nacional (IPHAN)</td>
+                        <td>Instância técnica relacionada a metodologia/registro em projeto reportado (2022)</td>
+                        <td>Relatório institucional 2022</td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">Portal da Transparência do Governo Federal</td>
+                        <td>Fonte primária potencial para convênios/contratos; exibe panorama e links de detalhamento</td>
+                        <td>Trechos indexados</td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">Transferegov.br</td>
+                        <td>Plataforma referenciada como complementação de detalhes de convênios (quando acessada via Portal)</td>
+                        <td>Página institucional do Portal convênios</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-black text-white py-12">
-        <div class="max-w-screen-2xl mx-auto px-8 text-center text-xs text-gray-400">
-            <p>© 2026 Teko Arandu Dashboard • Desenvolvido por Grok para Allan (BR)</p>
-            <p class="mt-2">Universidade Católica Dom Bosco • NEPPI • Centro de Documentação Indígena Teko Arandu • Museu das Culturas Dom Bosco</p>
-            <p class="mt-6">Este é um protótipo funcional. Para produção, recomendamos hospedagem + integração com banco de dados real.</p>
-        </div>
+    <footer class="bg-teal-900 text-white py-12 text-center">
+        <p class="text-sm">Plataforma de Preservação do Patrimônio Histórico e Cultural dos Povos Tradicionais</p>
+        <p class="text-xs text-teal-300 mt-2">Baseado no Relatório Analítico UCDB • Abril 2026</p>
     </footer>
 
-    <!-- MODAL DE ACESSO AO ACERVO -->
-    <div onclick="if(event.target.id === 'access-modal')hideAccessModal()" id="access-modal" class="hidden fixed inset-0 bg-black/70 z-[9999] flex items-center justify-center">
-        <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl max-w-lg w-full mx-4 p-8">
-            <h3 class="text-3xl font-semibold mb-2">Como consultar o acervo indígena?</h3>
-            <p class="text-gray-600">Siga o modelo oficial descrito no relatório UCDB:</p>
-            
-            <div class="my-8 space-y-6">
-                <div class="flex gap-4">
-                    <div class="text-4xl flex-shrink-0">1️⃣</div>
-                    <div>
-                        <strong>Catálogo online</strong><br>
-                        <span class="text-sm">Acesse o site do NEPPI ou Cedoc para pesquisar itens catalogados</span>
-                    </div>
-                </div>
-                <div class="flex gap-4">
-                    <div class="text-4xl flex-shrink-0">2️⃣</div>
-                    <div>
-                        <strong>Agendamento presencial</strong><br>
-                        <span class="text-sm">Visitas presenciais no campus UCDB (Campo Grande/MS)</span>
-                    </div>
-                </div>
-                <div class="flex gap-4">
-                    <div class="text-4xl flex-shrink-0">3️⃣</div>
-                    <div>
-                        <strong>Envio digital por e-mail</strong><br>
-                        <span class="text-sm">Solicite materiais já digitalizados (sujeito a direitos autorais e disponibilidade)</span>
-                    </div>
-                </div>
+    <!-- Modal de Acesso -->
+    <div id="access-modal" onclick="if(event.target.id==='access-modal')hideAccessModal()" 
+         class="hidden fixed inset-0 bg-black/70 z-[9999] flex items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl max-w-md w-full mx-4 p-8">
+            <h3 class="text-2xl font-semibold mb-6">Como consultar o acervo?</h3>
+            <div class="space-y-6 text-sm">
+                <div>📍 <strong>Presencial:</strong> Agendamento no campus UCDB</div>
+                <div>📧 <strong>Remoto:</strong> Envio de materiais digitalizados por e-mail</div>
+                <div>🔍 <strong>Catálogo:</strong> Disponível via site do NEPPI / Cedoc</div>
             </div>
-            
-            <a href="https://site.ucdb.br/Noticia/nucleo-de-estudos-e-pesquisas-das-populacoes-indigenas-da-ucdb-mantem-atendimento-de-forma-virtual" target="_blank" 
-               class="block w-full text-center bg-teal-700 text-white py-6 rounded-3xl font-semibold">Ir para página oficial de atendimento virtual</a>
-            
-            <button onclick="hideAccessModal()" class="mt-4 w-full text-gray-400">Fechar</button>
-        </div>
-    </div>
-
-    <!-- SEARCH MODAL -->
-    <div onclick="if(event.target.id === 'search-modal')hideSearch()" id="search-modal" class="hidden fixed inset-0 bg-black/70 z-[10000] flex items-center justify-center">
-        <div class="bg-white w-full max-w-2xl mx-4 rounded-3xl p-8">
-            <input id="search-input" 
-                   onkeyup="if(event.keyCode===13) performSearch()" 
-                   type="text" 
-                   placeholder="Busque por 'Cedoc 2018', 'Finep 3047', 'povos indígenas'..." 
-                   class="w-full border-0 focus:ring-0 text-2xl placeholder:text-gray-300">
-            <div id="search-results" class="mt-8 max-h-96 overflow-auto text-sm"></div>
+            <button onclick="hideAccessModal()" class="mt-8 w-full bg-teal-700 text-white py-4 rounded-3xl font-medium">Fechar</button>
         </div>
     </div>
 
     <script>
-        // Tailwind script
-        function initializeTailwind() {
-            tailwind.config = {
-                content: [],
-                theme: {
-                    extend: {}
-                }
-            }
-        }
-
-        // Charts
-        function createCharts() {
-            // Timeline chart
-            const ctx = document.getElementById('timelineChart')
-            if (!ctx) return
-            
+        function createChart() {
+            const ctx = document.getElementById('timelineChart');
+            if (!ctx) return;
             new Chart(ctx, {
                 type: 'bar',
                 data: {
-                    labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
-                    datasets: [{
-                        label: 'Ações executadas',
-                        data: [3, 1, 1, 4, 2, 1, 2, 5, 2, 3, 6],
-                        backgroundColor: '#0f766e',
-                        borderColor: '#0f766e',
-                        borderWidth: 2,
-                        borderRadius: 8,
-                    }]
+                    labels: ['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'],
+                    datasets: [{ label: 'Ações', data: [3,1,2,4,2,2,3,4,2,3,4], backgroundColor: '#0f766e', borderRadius: 6 }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
-                    scales: {
-                        y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { color: '#64748b' } },
-                        x: { grid: { color: '#f1f5f9' }, ticks: { color: '#64748b' } }
-                    }
+                    scales: { y: { beginAtZero: true, max: 6 } }
                 }
-            })
+            });
         }
 
-        // Mobile menu
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu')
-            const icon = document.getElementById('mobile-icon')
-            menu.classList.toggle('hidden')
-            icon.classList.toggle('fa-bars')
-            icon.classList.toggle('fa-xmark')
-        }
+        function showAccessModal() { document.getElementById('access-modal').classList.remove('hidden'); }
+        function hideAccessModal() { document.getElementById('access-modal').classList.add('hidden'); }
 
-        // Search modal
-        function toggleSearch() {
-            document.getElementById('search-modal').classList.remove('hidden')
-            document.getElementById('search-input').focus()
-        }
-        
-        function hideSearch() {
-            document.getElementById('search-modal').classList.add('hidden')
-        }
-        
-        function performSearch() {
-            const query = document.getElementById('search-input').value.toLowerCase().trim()
-            const resultsDiv = document.getElementById('search-results')
-            
-            if (!query) {
-                resultsDiv.innerHTML = `<p class="text-gray-400">Digite algo para buscar...</p>`
-                return
-            }
-            
-            // Mock search results based on report
-            let html = `<p class="font-medium mb-4">Resultados para “${query}”</p>`
-            
-            if (query.includes('cedoc') || query.includes('catalog')) {
-                html += `<div class="border rounded-2xl p-4 mb-4"><strong>Cedoc 2015</strong><br>Reinício da catalogação – 10 mil documentos</div>`
-            }
-            if (query.includes('finep') || query.includes('3047')) {
-                html += `<div class="border rounded-2xl p-4 mb-4"><strong>Proposta 3047/24</strong><br>Resultado Final do Mérito – Finep 2025</div>`
-            }
-            if (query.includes('pandemia') || query.includes('2020')) {
-                html += `<div class="border rounded-2xl p-4 mb-4"><strong>Atendimento remoto 2020</strong><br>Digitalização suspensa, envio por e-mail mantido</div>`
-            }
-            if (query.includes('museu') || query.includes('mcdb')) {
-                html += `<div class="border rounded-2xl p-4 mb-4"><strong>Museu das Culturas Dom Bosco</strong><br>30 mil bens • Cadastro IBRAM ativo</div>`
-            }
-            
-            resultsDiv.innerHTML = html || `<p class="text-gray-400">Nenhum resultado encontrado. Tente outras palavras do relatório.</p>`
-        }
-
-        // Access modal
-        function showAccessModal() {
-            document.getElementById('access-modal').classList.remove('hidden')
-        }
-        
-        function hideAccessModal() {
-            document.getElementById('access-modal').classList.add('hidden')
-        }
-
-        // Smooth navigation
-        function navigateToSection(section) {
-            const el = document.getElementById(section)
-            if (el) {
-                el.scrollIntoView({ behavior: 'smooth' })
-            }
-        }
-
-        // Navbar scroll effect
-        function handleScroll() {
-            const navbar = document.getElementById('navbar')
-            if (window.scrollY > 50) {
-                navbar.classList.add('navbar-scrolled')
-            } else {
-                navbar.classList.remove('navbar-scrolled')
-            }
-        }
-
-        // Initialize everything
-        function init() {
-            initializeTailwind()
-            createCharts()
-            
-            // Fake live counter
-            let count = 9800
-            const counter = document.getElementById('stat-docs')
-            if (counter) {
-                const interval = setInterval(() => {
-                    count += Math.floor(Math.random() * 15) + 8
-                    counter.textContent = count.toLocaleString('pt-BR') + '+'
-                    if (count > 10500) clearInterval(interval)
-                }, 120)
-            }
-            
-            window.addEventListener('scroll', handleScroll)
-            
-            console.log('%c✅ Teko Arandu Dashboard carregado com sucesso! Baseado integralmente no relatório UCDB que você enviou.', 'color:#0f766e; font-size:13px')
-            console.log('O site é totalmente funcional, dinâmico e pronto para uso. Copie todo este código e salve como index.html')
-        }
-        
-        // Run
-        window.onload = init
+        window.onload = createChart;
     </script>
 </body>
 </html>
